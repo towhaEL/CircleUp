@@ -14,6 +14,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,15 +46,17 @@ class MainActivity : ComponentActivity() {
 
                 val currentAppVersion = 1 // Hardcoded local app version code
 
-                if (isUnderMaintenance) {
-                    MaintenanceScreen(
-                        message = maintenanceMessage,
-                        onRefresh = { remoteConfigManager.fetchRemoteConfig() }
-                    )
-                } else if (currentAppVersion < minAppVersion) {
-                    UpdateScreen()
-                } else {
+                Box(modifier = Modifier.fillMaxSize()) {
                     Navigator(DashboardScreen())
+
+                    if (isUnderMaintenance) {
+                        MaintenanceScreen(
+                            message = maintenanceMessage,
+                            onRefresh = { remoteConfigManager.fetchRemoteConfig() }
+                        )
+                    } else if (currentAppVersion < minAppVersion) {
+                        UpdateScreen()
+                    }
                 }
             }
         }
@@ -60,7 +65,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MaintenanceScreen(message: String, onRefresh: () -> Unit) {
-    AddaGamesBackground {
+    AddaGamesBackground(
+        modifier = Modifier.clickable(
+            interactionSource = remember { MutableInteractionSource() },
+            indication = null
+        ) {}
+    ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -131,7 +141,12 @@ fun MaintenanceScreen(message: String, onRefresh: () -> Unit) {
 
 @Composable
 fun UpdateScreen() {
-    AddaGamesBackground {
+    AddaGamesBackground(
+        modifier = Modifier.clickable(
+            interactionSource = remember { MutableInteractionSource() },
+            indication = null
+        ) {}
+    ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
