@@ -7,6 +7,8 @@ import com.example.compose_clean_architecture.domain.entity.Pack
 import com.example.compose_clean_architecture.domain.entity.WordPair
 import com.example.compose_clean_architecture.domain.repository.GameRepository
 import com.example.compose_clean_architecture.ui.theme.*
+import com.example.compose_clean_architecture.core.remote_config.RemoteConfigManager
+import com.example.compose_clean_architecture.data.models.PackDto
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.koin.core.annotation.Single
@@ -14,7 +16,8 @@ import org.koin.core.annotation.Single
 @Single
 class GameRepositoryImpl(
     private val context: Context,
-    private val gson: Gson
+    private val gson: Gson,
+    private val remoteConfigManager: RemoteConfigManager
 ) : GameRepository {
 
     private val sharedPrefs = context.getSharedPreferences("circleup_prefs", Context.MODE_PRIVATE)
@@ -61,160 +64,17 @@ class GameRepositoryImpl(
         )
     )
 
-    private val packsList = listOf(
-        Pack(
-            id = "food",
-            name = "Food & Snacks",
-            description = "Delicacies of Bengal — Fuchka, Biryani, Pitha, and street goodies!",
-            primaryColor = NeonOrange,
-            secondaryColor = NeonRed,
-            wordPairs = listOf(
-                WordPair("Fuchka", "Chotpoti"),
-                WordPair("Kacchi Biryani", "Tehari"),
-                WordPair("Shami Kabab", "Tikka Kabab"),
-                WordPair("Singara", "Samosa"),
-                WordPair("Doi Fuchka", "Halim"),
-                WordPair("Rasgulla", "Sandesh"),
-                WordPair("Bhapa Pitha", "Chitoi Pitha"),
-                WordPair("Hilsa Fish", "Rui Fish"),
-                WordPair("Beef Kala Bhuna", "Chicken Roast"),
-                WordPair("Jhalmuri", "Bhelpuri")
-            )
-        ),
-        Pack(
-            id = "places",
-            name = "Famous Places",
-            description = "From local landmarks to top tourist spots.",
-            primaryColor = NeonBlue,
-            secondaryColor = NeonCyan,
-            wordPairs = listOf(
-                WordPair("Cox's Bazar", "Kuakata"),
-                WordPair("Sundarbans", "Bhawal National Park"),
-                WordPair("Lalbagh Fort", "Ahsan Manzil"),
-                WordPair("Sylhet", "Sreemangal"),
-                WordPair("Saint Martin", "Sonadia Island"),
-                WordPair("Sajek Valley", "Bandarban"),
-                WordPair("Jaflong", "Bichanakandi"),
-                WordPair("Shahbagh", "Farmgate"),
-                WordPair("Uttara", "Dhanmondi"),
-                WordPair("Parliament House", "National Memorial")
-            )
-        ),
-        Pack(
-            id = "culture",
-            name = "Culture & Life",
-            description = "Items, transport, and quirks that define everyday life.",
-            primaryColor = NeonPurple,
-            secondaryColor = NeonPink,
-            wordPairs = listOf(
-                WordPair("Lungi", "Gamcha"),
-                WordPair("Rickshaw", "CNG"),
-                WordPair("Tong er Cha", "Clay Pot Tea"),
-                WordPair("Umbrella", "Raincoat"),
-                WordPair("Hand Fan", "Electric Fan"),
-                WordPair("Mosquito Net", "Mosquito Coil"),
-                WordPair("Piggy Bank", "Wallet"),
-                WordPair("Water Pump", "Well"),
-                WordPair("Tuktuk", "Leguna"),
-                WordPair("Kanta Blanket", "Chador Sheet")
-            )
-        ),
-        Pack(
-            id = "pop",
-            name = "Pop Icons",
-            description = "Local media, viral sensations, legends, and iconic figures.",
-            primaryColor = NeonYellow,
-            secondaryColor = NeonOrange,
-            wordPairs = listOf(
-                WordPair("Shakib Al Hasan", "Tamim Iqbal"),
-                WordPair("Humayun Ahmed", "Muhammad Zafar Iqbal"),
-                WordPair("Hero Alom", "Zayed Khan"),
-                WordPair("Chanchal Chowdhury", "Mosharraf Karim"),
-                WordPair("Arnob", "Tahsan Khan"),
-                WordPair("Hasan Masood", "Kabila"),
-                WordPair("Shabnur", "Moushumi"),
-                WordPair("Solaiman Shukhon", "Ayman Sadiq"),
-                WordPair("Bappa Mazumder", "James"),
-                WordPair("NTV", "Channel i")
-            )
-        ),
-        Pack(
-            id = "animals",
-            name = "Animals",
-            description = "From household pets to wild creatures — can you bluff as the imposter?",
-            primaryColor = NeonGreen,
-            secondaryColor = NeonCyan,
-            wordPairs = listOf(
-                WordPair("Tiger", "Lion"),
-                WordPair("Elephant", "Rhinoceros"),
-                WordPair("Dolphin", "Shark"),
-                WordPair("Eagle", "Falcon"),
-                WordPair("Parrot", "Cockatoo"),
-                WordPair("Snake", "Lizard"),
-                WordPair("Rabbit", "Squirrel"),
-                WordPair("Crocodile", "Alligator"),
-                WordPair("Penguin", "Seal"),
-                WordPair("Cheetah", "Leopard")
-            )
-        ),
-        Pack(
-            id = "sports",
-            name = "Sports",
-            description = "Cricket, football, and beyond — sports the whole group knows.",
-            primaryColor = NeonCyan,
-            secondaryColor = NeonBlue,
-            wordPairs = listOf(
-                WordPair("Cricket", "Baseball"),
-                WordPair("Football", "Rugby"),
-                WordPair("Basketball", "Volleyball"),
-                WordPair("Swimming", "Diving"),
-                WordPair("Tennis", "Badminton"),
-                WordPair("Chess", "Carrom"),
-                WordPair("Boxing", "Wrestling"),
-                WordPair("Cycling", "Running"),
-                WordPair("Archery", "Javelin"),
-                WordPair("Kabaddi", "Wrestling")
-            )
-        ),
-        Pack(
-            id = "movies",
-            name = "Movies & Shows",
-            description = "Blockbusters, cult classics, and binge-worthy series.",
-            primaryColor = NeonPink,
-            secondaryColor = NeonPurple,
-            wordPairs = listOf(
-                WordPair("Avengers", "Justice League"),
-                WordPair("Breaking Bad", "Better Call Saul"),
-                WordPair("The Dark Knight", "The Joker"),
-                WordPair("Titanic", "The Notebook"),
-                WordPair("Stranger Things", "Dark"),
-                WordPair("Game of Thrones", "House of the Dragon"),
-                WordPair("Inception", "Interstellar"),
-                WordPair("Money Heist", "Squid Game"),
-                WordPair("Friends", "How I Met Your Mother"),
-                WordPair("Parasite", "Oldboy")
-            )
-        ),
-        Pack(
-            id = "tech",
-            name = "Tech & Gadgets",
-            description = "Devices, apps, and platforms from the digital world.",
-            primaryColor = NeonBlue,
-            secondaryColor = NeonPurple,
-            wordPairs = listOf(
-                WordPair("iPhone", "Samsung Galaxy"),
-                WordPair("YouTube", "TikTok"),
-                WordPair("WhatsApp", "Telegram"),
-                WordPair("Laptop", "Tablet"),
-                WordPair("Bluetooth", "Wi-Fi"),
-                WordPair("Google", "Bing"),
-                WordPair("Netflix", "Disney+"),
-                WordPair("USB Drive", "SD Card"),
-                WordPair("Headphones", "Earbuds"),
-                WordPair("Keyboard", "Mouse")
-            )
-        )
-    )
+    private fun getRemotePacks(): List<Pack> {
+        return try {
+            val json = remoteConfigManager.imposterWordPacksJson.value
+            val type = object : TypeToken<List<PackDto>>() {}.type
+            val packDtos: List<PackDto> = gson.fromJson(json, type)
+            packDtos.map { it.toDomain() }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
+        }
+    }
 
     override fun getGames(): List<Game> = gamesList
 
@@ -228,7 +88,7 @@ class GameRepositoryImpl(
             secondaryColor = NeonPink,
             wordPairs = customWords
         )
-        return packsList + customPack
+        return getRemotePacks() + customPack
     }
 
     override fun getPackById(id: String): Pack? {
@@ -243,7 +103,7 @@ class GameRepositoryImpl(
                 wordPairs = customWords
             )
         }
-        return packsList.firstOrNull { it.id == id }
+        return getRemotePacks().firstOrNull { it.id == id }
     }
 
     override fun addCustomWordPair(citizenWord: String, imposterWord: String) {
