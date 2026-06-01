@@ -27,6 +27,9 @@ class RemoteConfigManager(private val context: Context) {
     private val _imposterWordPacksJson = MutableStateFlow(DefaultPacksJson.json)
     val imposterWordPacksJson: StateFlow<String> = _imposterWordPacksJson.asStateFlow()
 
+    private val _charadesWordPacksJson = MutableStateFlow(DefaultCharadesPacksJson.json)
+    val charadesWordPacksJson: StateFlow<String> = _charadesWordPacksJson.asStateFlow()
+
     init {
         try {
             // Attempt to initialize Firebase. If google-services.json is missing, this will throw an exception.
@@ -38,7 +41,8 @@ class RemoteConfigManager(private val context: Context) {
                 "is_under_maintenance" to false,
                 "min_app_version" to 1,
                 "maintenance_message" to "CircleUp is currently under maintenance. Please check back later!",
-                "imposter_word_packs" to DefaultPacksJson.json
+                "imposter_word_packs" to DefaultPacksJson.json,
+                "charades_word_packs" to DefaultCharadesPacksJson.json
             )
             config.setDefaultsAsync(defaults)
 
@@ -78,9 +82,14 @@ class RemoteConfigManager(private val context: Context) {
             _minAppVersion.value = config.getLong("min_app_version").toInt()
             _maintenanceMessage.value = config.getString("maintenance_message")
             
-            val fetchedJson = config.getString("imposter_word_packs")
-            if (fetchedJson.isNotBlank()) {
-                _imposterWordPacksJson.value = fetchedJson
+            val fetchedImposterJson = config.getString("imposter_word_packs")
+            if (fetchedImposterJson.isNotBlank()) {
+                _imposterWordPacksJson.value = fetchedImposterJson
+            }
+
+            val fetchedCharadesJson = config.getString("charades_word_packs")
+            if (fetchedCharadesJson.isNotBlank()) {
+                _charadesWordPacksJson.value = fetchedCharadesJson
             }
         }
     }

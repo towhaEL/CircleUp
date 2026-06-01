@@ -3,12 +3,15 @@ package com.example.compose_clean_architecture.data.repository_impl
 import android.content.Context
 import com.example.compose_clean_architecture.domain.entity.Game
 import com.example.compose_clean_architecture.domain.entity.LastConfig
+import com.example.compose_clean_architecture.domain.entity.LastCharadesConfig
 import com.example.compose_clean_architecture.domain.entity.Pack
+import com.example.compose_clean_architecture.domain.entity.CharadesPack
 import com.example.compose_clean_architecture.domain.entity.WordPair
 import com.example.compose_clean_architecture.domain.repository.GameRepository
 import com.example.compose_clean_architecture.ui.theme.*
 import com.example.compose_clean_architecture.core.remote_config.RemoteConfigManager
 import com.example.compose_clean_architecture.data.models.PackDto
+import com.example.compose_clean_architecture.data.models.CharadesPackDto
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.koin.core.annotation.Single
@@ -56,11 +59,11 @@ class GameRepositoryImpl(
             id = "charades",
             name = "Charades",
             description = "Act out movies and phrases without speaking. Absolute chaos!",
-            minPlayers = 4,
+            minPlayers = 2,
             maxPlayers = 20,
             primaryColor = NeonOrange,
             secondaryColor = NeonYellow,
-            isComingSoon = true
+            isComingSoon = false
         )
     )
 
@@ -141,6 +144,84 @@ class GameRepositoryImpl(
             gson.fromJson(json, LastConfig::class.java) ?: LastConfig()
         } catch (e: Exception) {
             LastConfig()
+        }
+    }
+
+    private fun getRemoteCharadesPacks(): List<CharadesPack> {
+        return try {
+            val json = remoteConfigManager.charadesWordPacksJson.value
+            val type = object : TypeToken<List<CharadesPackDto>>() {}.type
+            val packDtos: List<CharadesPackDto> = gson.fromJson(json, type)
+            packDtos.map { it.toDomain() }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
+        }
+    }
+
+    override fun getCharadesPacks(): List<CharadesPack> {
+        val customPhrases = getCustomCharadesPhrases()
+        val customPack = CharadesPack(
+            id = "custom_charades",
+            name = "Custom Phrases",
+            description = "Your own hand-crafted custom phrases.",
+            phrases = customPhrases
+        )
+        return getRemoteCharadesPacks() + customPack
+    }
+
+    override fun getCharadesPackById(id: String): CharadesPack? {
+        if (id == "custom_charades") {
+            val customPhrases = getCustomCharadesPhrases()
+            return CharadesPack(
+                id = "custom_charades",
+                name = "Custom Phrases",
+                description = "Your own hand-crafted custom phrases.",
+                phrases = customPhrases
+            )
+        }
+        return getRemoteCharadesPacks().firstOrNull { it.id == id }
+    }
+
+    override fun addCustomCharadesPhrase(phrase: String) {
+        val currentPhrases = getCustomCharadesPhrases().toMutableList()
+        currentPhrases.add(phrase)
+        val json = gson.toJson(currentPhrases)
+        sharedPrefs.edit().putString("custom_charades_phrases", json).apply()
+    }
+
+    override fun removeCustomCharadesPhrase(phrase: String) {
+        val currentPhrases = getCustomCharadesPhrases().toMutableList()
+        currentPhrases.remove(phrase)
+        val json = gson.toJson(currentPhrases)
+        sharedPrefs.edit().putString("custom_charades_phrases", json).apply()
+    }
+
+    override fun getCustomCharadesPhrases(): List<String> {
+        val json = sharedPrefs.getString("custom_charades_phrases", null) ?: return emptyList()
+        val type = object : TypeToken<List<String>>() {}.type
+        return try {
+            gson.fromJson(json, type) ?: emptyList()
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    override fun clearCustomCharadesPhrases() {
+        sharedPrefs.edit().remove("custom_charades_phrases").apply()
+    }
+
+    override fun saveLastCharadesConfig(config: LastCharadesConfig) {
+        val json = gson.toJson(config)
+        sharedPrefs.edit().putString("last_charades_config", json).apply()
+    }
+
+    override fun getLastCharadesConfig(): LastCharadesConfig {
+        val json = sharedPrefs.getString("last_charades_config", null) ?: return LastCharadesConfig()
+        return try {
+            gson.fromJson(json, LastCharadesConfig::class.java) ?: LastCharadesConfig()
+        } catch (e: Exception) {
+            LastCharadesConfig()
         }
     }
 }

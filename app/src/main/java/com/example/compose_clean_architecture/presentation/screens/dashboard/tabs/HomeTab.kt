@@ -27,6 +27,7 @@ import com.example.compose_clean_architecture.domain.entity.Game
 import com.example.compose_clean_architecture.domain.repository.GameRepository
 import com.example.compose_clean_architecture.presentation.components.AppText
 import com.example.compose_clean_architecture.presentation.screens.imposter.ImposterSetupScreen
+import com.example.compose_clean_architecture.presentation.screens.charades.CharadesSetupScreen
 import com.example.compose_clean_architecture.ui.theme.AddaGamesBackground
 import org.koin.compose.koinInject
 
@@ -81,6 +82,8 @@ object HomeTab : Tab {
                         GameCard(game = game) {
                             if (game.id == "imposter") {
                                 parentNavigator?.push(ImposterSetupScreen())
+                            } else if (game.id == "charades") {
+                                parentNavigator?.push(CharadesSetupScreen())
                             }
                         }
                     }
