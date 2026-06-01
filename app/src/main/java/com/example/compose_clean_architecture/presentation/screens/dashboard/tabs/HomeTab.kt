@@ -28,6 +28,7 @@ import com.example.compose_clean_architecture.domain.repository.GameRepository
 import com.example.compose_clean_architecture.presentation.components.AppText
 import com.example.compose_clean_architecture.presentation.screens.imposter.ImposterSetupScreen
 import com.example.compose_clean_architecture.presentation.screens.charades.CharadesSetupScreen
+import com.example.compose_clean_architecture.presentation.screens.spin_bottle.SpinBottleScreen
 import com.example.compose_clean_architecture.ui.theme.AddaGamesBackground
 import org.koin.compose.koinInject
 
@@ -84,6 +85,8 @@ object HomeTab : Tab {
                                 parentNavigator?.push(ImposterSetupScreen())
                             } else if (game.id == "charades") {
                                 parentNavigator?.push(CharadesSetupScreen())
+                            } else if (game.id == "spin_bottle") {
+                                parentNavigator?.push(SpinBottleScreen())
                             }
                         }
                     }

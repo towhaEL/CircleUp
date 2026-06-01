@@ -64,6 +64,16 @@ class GameRepositoryImpl(
             primaryColor = NeonOrange,
             secondaryColor = NeonYellow,
             isComingSoon = false
+        ),
+        Game(
+            id = "spin_bottle",
+            name = "Spin the Bottle",
+            description = "Spin the bottle and let fate decide! The bottle points to your destiny.",
+            minPlayers = 2,
+            maxPlayers = 10,
+            primaryColor = NeonGreen,
+            secondaryColor = NeonCyan,
+            isComingSoon = false
         )
     )
 
