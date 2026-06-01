@@ -33,8 +33,7 @@ class CharadesRevealScreen(
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.current
-        var showPhrase by remember { mutableStateOf(false) }
-        var hasRevealed by remember { mutableStateOf(false) }
+        var showPhrase by remember(currentPlayerIndex) { mutableStateOf(false) }
 
         val currentPlayer = session.players.getOrNull(currentPlayerIndex)
 
@@ -154,11 +153,8 @@ class CharadesRevealScreen(
 
                 Button(
                     onClick = {
-                        if (!showPhrase && !hasRevealed) {
+                        if (!showPhrase) {
                             showPhrase = true
-                            hasRevealed = true
-                        } else if (showPhrase) {
-                            showPhrase = false
                         } else {
                             if (isLastPlayer) {
                                 navigator?.replace(CharadesGameplayScreen(session))
@@ -168,7 +164,7 @@ class CharadesRevealScreen(
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (!showPhrase && hasRevealed) NeonBlue else NeonOrange
+                        containerColor = if (!showPhrase) NeonOrange else NeonBlue
                     ),
                     shape = RoundedCornerShape(20.dp),
                     modifier = Modifier
@@ -187,11 +183,7 @@ class CharadesRevealScreen(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         AppText.TitleMediumBold(
-                            text = when {
-                                !showPhrase && !hasRevealed -> "SHOW PHRASE"
-                                showPhrase -> "HIDE PHRASE"
-                                else -> if (isLastPlayer) "FINISH & PLAY" else "NEXT PLAYER"
-                            },
+                            text = if (!showPhrase) "SHOW PHRASE" else if (isLastPlayer) "FINISH & PLAY" else "HIDE & NEXT PLAYER",
                             color = Color.White
                         )
                     }

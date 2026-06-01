@@ -47,7 +47,7 @@ class CharadesGameplayScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     IconButton(
-                        onClick = { navigator?.popUntilRoot() },
+                        onClick = { navigator?.pop() },
                         modifier = Modifier
                             .size(44.dp)
                             .clip(RoundedCornerShape(100.dp))
@@ -101,7 +101,7 @@ class CharadesGameplayScreen(
 
                 Button(
                     onClick = {
-                        navigator?.popUntilRoot()
+                        navigator?.pop()
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = NeonBlue
