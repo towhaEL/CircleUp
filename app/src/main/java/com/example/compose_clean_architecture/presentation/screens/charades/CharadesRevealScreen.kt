@@ -34,6 +34,7 @@ class CharadesRevealScreen(
     override fun Content() {
         val navigator = LocalNavigator.current
         var showPhrase by remember { mutableStateOf(false) }
+        var hasRevealed by remember { mutableStateOf(false) }
 
         val currentPlayer = session.players.getOrNull(currentPlayerIndex)
 
@@ -153,18 +154,21 @@ class CharadesRevealScreen(
 
                 Button(
                     onClick = {
-                        if (!showPhrase) {
+                        if (!showPhrase && !hasRevealed) {
                             showPhrase = true
+                            hasRevealed = true
+                        } else if (showPhrase) {
+                            showPhrase = false
                         } else {
                             if (isLastPlayer) {
-                                navigator?.popUntilRoot() // Or navigate to a "Start Acting" screen
+                                navigator?.replace(CharadesGameplayScreen(session))
                             } else {
                                 navigator?.replace(CharadesRevealScreen(session, currentPlayerIndex + 1))
                             }
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (!showPhrase) NeonOrange else NeonBlue
+                        containerColor = if (!showPhrase && hasRevealed) NeonBlue else NeonOrange
                     ),
                     shape = RoundedCornerShape(20.dp),
                     modifier = Modifier
@@ -183,7 +187,11 @@ class CharadesRevealScreen(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         AppText.TitleMediumBold(
-                            text = if (!showPhrase) "SHOW PHRASE" else if (isLastPlayer) "FINISH & PLAY" else "HIDE & NEXT PLAYER",
+                            text = when {
+                                !showPhrase && !hasRevealed -> "SHOW PHRASE"
+                                showPhrase -> "HIDE PHRASE"
+                                else -> if (isLastPlayer) "FINISH & PLAY" else "NEXT PLAYER"
+                            },
                             color = Color.White
                         )
                     }
