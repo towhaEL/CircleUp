@@ -87,10 +87,7 @@ class SpinBottleScreen : Screen {
                     isSpinning = false
                     val normalizedAngle = ((it % 360f) + 360f) % 360f
                     val sectionAngle = 360f / playerCount
-                    // The bottle tip points at 0° (top). We offset by 90° since canvas 0° is right.
-                    // Wedges start at -90° (top). Player 1 occupies [-90°, -90° + sectionAngle], etc.
-                    val adjustedAngle = (normalizedAngle + 90f) % 360f
-                    winnerIndex = (adjustedAngle / sectionAngle).toInt() % playerCount
+                    winnerIndex = (normalizedAngle / sectionAngle).toInt() % playerCount
                     // Vibrate on stop
                     if (SettingsTab.isVibrationEnabled) {
                         val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
