@@ -90,8 +90,8 @@ fun PackCard(pack: Pack) {
             .background(
                 Brush.linearGradient(
                     colors = listOf(
-                        pack.primaryColor.copy(alpha = 0.35f),
-                        pack.secondaryColor.copy(alpha = 0.08f)
+                        Color(0xFF86029B).copy(alpha = 0.35f),
+                        Color(0xFF5D04E9).copy(alpha = 0.08f)
                     )
                 )
             )

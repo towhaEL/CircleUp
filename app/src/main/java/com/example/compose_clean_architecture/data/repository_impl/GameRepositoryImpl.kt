@@ -84,8 +84,6 @@ class GameRepositoryImpl(
             id = "custom_pack",
             name = "Custom Words",
             description = "Your own hand-crafted custom secret word pool.",
-            primaryColor = NeonPurple,
-            secondaryColor = NeonPink,
             wordPairs = customWords
         )
         return getRemotePacks() + customPack
@@ -98,8 +96,6 @@ class GameRepositoryImpl(
                 id = "custom_pack",
                 name = "Custom Words",
                 description = "Your own hand-crafted custom secret word pool.",
-                primaryColor = NeonPurple,
-                secondaryColor = NeonPink,
                 wordPairs = customWords
             )
         }

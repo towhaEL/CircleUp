@@ -7,8 +7,6 @@ object DefaultPacksJson {
             "id": "food",
             "name": "Food & Snacks",
             "description": "Delicacies of Bengal — Fuchka, Biryani, Pitha, and street goodies!",
-            "primaryColorHex": "#FFFA5E19",
-            "secondaryColorHex": "#FFFF0000",
             "wordPairs": [
                 { "citizenWord": "Fuchka", "imposterWord": "Chotpoti" },
                 { "citizenWord": "Kacchi Biryani", "imposterWord": "Tehari" },
@@ -26,8 +24,6 @@ object DefaultPacksJson {
             "id": "places",
             "name": "Famous Places",
             "description": "From local landmarks to top tourist spots.",
-            "primaryColorHex": "#FF1A66FF",
-            "secondaryColorHex": "#FF00FFFF",
             "wordPairs": [
                 { "citizenWord": "Cox's Bazar", "imposterWord": "Kuakata" },
                 { "citizenWord": "Sundarbans", "imposterWord": "Bhawal National Park" },
@@ -45,8 +41,6 @@ object DefaultPacksJson {
             "id": "culture",
             "name": "Culture & Life",
             "description": "Items, transport, and quirks that define everyday life.",
-            "primaryColorHex": "#FFD904E9",
-            "secondaryColorHex": "#FFFF007F",
             "wordPairs": [
                 { "citizenWord": "Lungi", "imposterWord": "Gamcha" },
                 { "citizenWord": "Rickshaw", "imposterWord": "CNG" },
@@ -64,8 +58,6 @@ object DefaultPacksJson {
             "id": "pop",
             "name": "Pop Icons",
             "description": "Local media, viral sensations, legends, and iconic figures.",
-            "primaryColorHex": "#FFFFFF00",
-            "secondaryColorHex": "#FFFA5E19",
             "wordPairs": [
                 { "citizenWord": "Shakib Al Hasan", "imposterWord": "Tamim Iqbal" },
                 { "citizenWord": "Humayun Ahmed", "imposterWord": "Muhammad Zafar Iqbal" },
@@ -83,8 +75,6 @@ object DefaultPacksJson {
             "id": "animals",
             "name": "Animals",
             "description": "From household pets to wild creatures — can you bluff as the imposter?",
-            "primaryColorHex": "#FF00FF00",
-            "secondaryColorHex": "#FF00FFFF",
             "wordPairs": [
                 { "citizenWord": "Tiger", "imposterWord": "Lion" },
                 { "citizenWord": "Elephant", "imposterWord": "Rhinoceros" },
@@ -102,8 +92,6 @@ object DefaultPacksJson {
             "id": "sports",
             "name": "Sports",
             "description": "Cricket, football, and beyond — sports the whole group knows.",
-            "primaryColorHex": "#FF00FFFF",
-            "secondaryColorHex": "#FF1A66FF",
             "wordPairs": [
                 { "citizenWord": "Cricket", "imposterWord": "Baseball" },
                 { "citizenWord": "Football", "imposterWord": "Rugby" },
@@ -121,8 +109,6 @@ object DefaultPacksJson {
             "id": "movies",
             "name": "Movies & Shows",
             "description": "Blockbusters, cult classics, and binge-worthy series.",
-            "primaryColorHex": "#FFFF007F",
-            "secondaryColorHex": "#FFD904E9",
             "wordPairs": [
                 { "citizenWord": "Avengers", "imposterWord": "Justice League" },
                 { "citizenWord": "Breaking Bad", "imposterWord": "Better Call Saul" },
@@ -140,8 +126,6 @@ object DefaultPacksJson {
             "id": "tech",
             "name": "Tech & Gadgets",
             "description": "Devices, apps, and platforms from the digital world.",
-            "primaryColorHex": "#FF1A66FF",
-            "secondaryColorHex": "#FFD904E9",
             "wordPairs": [
                 { "citizenWord": "iPhone", "imposterWord": "Samsung Galaxy" },
                 { "citizenWord": "YouTube", "imposterWord": "TikTok" },

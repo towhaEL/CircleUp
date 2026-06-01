@@ -6,6 +6,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -373,52 +377,56 @@ class ImposterSetupScreen : Screen {
         // Sections / Categories Multi-Select Bottom Sheet
         if (showSectionsSheet) {
             BottomSheetDialog(onDismiss = { showSectionsSheet = false }) {
-                LazyColumn(
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(bottom = 8.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    item {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Category,
-                                contentDescription = null,
-                                tint = NeonPurple,
-                                modifier = Modifier.size(22.dp)
+                    item(span = { GridItemSpan(maxLineSpan) }) {
+                        Column {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Category,
+                                    contentDescription = null,
+                                    tint = NeonPurple,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                                AppText.TitleLargeBold(
+                                    text = "Select Categories",
+                                    color = Color.White
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(4.dp))
+                            AppText.BodySmall(
+                                text = "Select one or more categories. Words are pulled from all selected packs.",
+                                color = Color.White.copy(alpha = 0.5f)
                             )
-                            AppText.TitleLargeBold(
-                                text = "Select Categories",
-                                color = Color.White
-                            )
+                            Spacer(modifier = Modifier.height(12.dp))
                         }
-                        Spacer(modifier = Modifier.height(4.dp))
-                        AppText.BodySmall(
-                            text = "Select one or more categories. Words are pulled from all selected packs.",
-                            color = Color.White.copy(alpha = 0.5f)
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
                     }
 
                     items(allPacks.size) { index ->
                         val pack = allPacks[index]
                         val isSelected = selectedPackIds.contains(pack.id)
-                        val isEmpty = pack.wordPairs.isEmpty()
 
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
+                        Box(
+                            contentAlignment = Alignment.Center,
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .aspectRatio(2.5f)
                                 .clip(RoundedCornerShape(14.dp))
                                 .background(
-                                    if (isSelected) pack.primaryColor.copy(alpha = 0.12f)
+                                    if (isSelected) Color(0xFF86029B).copy(alpha = 0.3f)
                                     else Color.White.copy(alpha = 0.03f)
                                 )
                                 .border(
                                     1.dp,
-                                    if (isSelected) pack.primaryColor.copy(alpha = 0.6f)
+                                    if (isSelected) Color(0xFF86029B).copy(alpha = 0.8f)
                                     else Color.White.copy(alpha = 0.08f),
                                     RoundedCornerShape(14.dp)
                                 )
@@ -429,33 +437,13 @@ class ImposterSetupScreen : Screen {
                                         selectedPackIds + pack.id
                                     }
                                 }
-                                .padding(horizontal = 12.dp, vertical = 10.dp)
+                                .padding(horizontal = 8.dp, vertical = 8.dp)
                         ) {
-                            Checkbox(
-                                checked = isSelected,
-                                onCheckedChange = {
-                                    selectedPackIds = if (isSelected) {
-                                        selectedPackIds - pack.id
-                                    } else {
-                                        selectedPackIds + pack.id
-                                    }
-                                },
-                                colors = CheckboxDefaults.colors(
-                                    checkedColor = pack.primaryColor,
-                                    uncheckedColor = Color.White.copy(alpha = 0.3f),
-                                    checkmarkColor = Color.White
-                                )
+                            AppText.TitleSmallBold(
+                                text = pack.name, 
+                                color = if (isSelected) Color.White else Color.White.copy(alpha = 0.7f),
+                                textAlign = TextAlign.Center
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                AppText.TitleSmallBold(text = pack.name, color = Color.White)
-                                AppText.BodySmall(
-                                    text = if (isEmpty) "No words yet — add via Word Settings"
-                                    else "${pack.wordPairs.size} word pairs",
-                                    color = if (isEmpty) NeonOrange.copy(alpha = 0.7f)
-                                    else Color.White.copy(alpha = 0.45f)
-                                )
-                            }
                         }
                     }
                 }
